@@ -4,6 +4,7 @@ import "./models/Path";
 import "./models/Course";
 import "./models/Module";
 import "./models/Progress";
+import "./models/User";
 
 const MONGODB_URI = process.env.MONGODB_URI as string;
 

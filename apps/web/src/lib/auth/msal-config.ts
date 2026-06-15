@@ -8,7 +8,7 @@ const msalConfig: Configuration = {
       ? `${window.location.origin}/auth/redirect`
       : "http://localhost:3000/auth/redirect",
   },
-  cache: { cacheLocation: "sessionStorage" },
+  cache: { cacheLocation: "localStorage" },
 };
 
 let _instance: PublicClientApplication | null = null;

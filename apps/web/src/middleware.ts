@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 const USER_COOKIE = "learn-uid";
 
-export function proxy(request: NextRequest) {
+export function middleware(request: NextRequest) {
   const response = NextResponse.next();
 
   if (!request.cookies.get(USER_COOKIE)) {

@@ -3,6 +3,9 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
+import { HiCheckCircle } from "@/lib/icons";
+import { Button, Badge } from "@/components/ui";
+import * as toast from "@/lib/toast";
 
 interface Question {
   prompt: string;
@@ -50,12 +53,17 @@ export default function ModuleViewer({
     startTransition(async () => {
       await completeAction();
       setCompleted(true);
+      toast.success("Module complete! Progress saved.");
     });
   }
 
   function handleSubmitQuiz() {
     setSubmitted(true);
-    if (allCorrect) handleMark();
+    if (allCorrect) {
+      handleMark();
+    } else {
+      toast.info("Some answers were incorrect. Review the highlighted answers and try again.");
+    }
   }
 
   return (
@@ -64,21 +72,18 @@ export default function ModuleViewer({
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
           {mod.type === "lab" && (
-            <span className="mb-2 inline-block rounded bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">
-              Lab
-            </span>
+            <Badge variant="success" className="mb-2">Lab</Badge>
           )}
           {mod.type === "competency-check" && (
-            <span className="mb-2 inline-block rounded bg-purple-50 px-2 py-0.5 text-xs font-medium text-purple-700">
-              Quiz
-            </span>
+            <Badge variant="accent" className="mb-2">Quiz</Badge>
           )}
           <h1 className="text-2xl font-semibold text-gray-900">{mod.name}</h1>
         </div>
         {completed && (
-          <span className="shrink-0 rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-600">
-            ✓ Completed
-          </span>
+          <Badge variant="success" className="shrink-0 rounded-full py-1">
+            <HiCheckCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            Completed
+          </Badge>
         )}
       </div>
 
@@ -141,28 +146,25 @@ export default function ModuleViewer({
           ))}
 
           {!submitted ? (
-            <button
+            <Button
               onClick={handleSubmitQuiz}
               disabled={Object.keys(answers).length < mod.questions.length}
-              className="rounded-md bg-purple-600 px-5 py-2 text-sm font-medium text-white hover:bg-purple-700 disabled:opacity-50"
             >
               Submit Quiz
-            </button>
+            </Button>
           ) : allCorrect ? (
-            <p className="font-medium text-green-700">
-              ✓ All correct! Module marked complete.
+            <p className="inline-flex items-center gap-1.5 font-medium text-green-700">
+              <HiCheckCircle className="h-4 w-4" aria-hidden="true" />
+              All correct! Module marked complete.
             </p>
           ) : (
             <div>
               <p className="mb-2 text-red-600">
                 Some answers were incorrect. Review the highlighted answers and try again.
               </p>
-              <button
-                onClick={() => { setSubmitted(false); setAnswers({}); }}
-                className="rounded-md border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50"
-              >
+              <Button variant="secondary" onClick={() => { setSubmitted(false); setAnswers({}); }}>
                 Try again
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -171,13 +173,9 @@ export default function ModuleViewer({
       {/* Mark complete (content + lab) */}
       {mod.type !== "competency-check" && !completed && (
         <div className="mt-6">
-          <button
-            onClick={handleMark}
-            disabled={isPending}
-            className="rounded-md bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
-          >
+          <Button onClick={handleMark} disabled={isPending}>
             {isPending ? "Saving…" : "Mark complete"}
-          </button>
+          </Button>
         </div>
       )}
 

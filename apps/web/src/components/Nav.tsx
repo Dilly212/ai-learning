@@ -1,17 +1,12 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Image from "next/image";
+import { auth } from "@/auth";
+import NavLinks from "@/components/NavLinks";
 import ThemeToggle from "@/components/ThemeToggle";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/documentation", label: "Documentation" },
-  { href: "/training", label: "Training" },
-];
-
-export default function Nav() {
-  const pathname = usePathname();
+export default async function Nav() {
+  const session = await auth();
+  const user = session?.user;
 
   return (
     <header className="border-b border-surface bg-background">
@@ -19,23 +14,37 @@ export default function Nav() {
         <Link href="/" className="text-sm font-semibold text-foreground">
           Learn
         </Link>
-        <nav className="flex gap-1">
-          {links.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className={`rounded px-3 py-1.5 text-sm transition-colors ${
-                pathname === href
-                  ? "bg-accent/15 font-medium text-accent"
-                  : "text-foreground/60 hover:bg-surface hover:text-foreground"
-              }`}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <div className="ml-auto">
+        <NavLinks />
+        <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
+          {user ? (
+            <Link
+              href="/profile"
+              className="flex items-center gap-2 rounded px-2 py-1 text-sm text-foreground/70 transition-colors hover:bg-surface hover:text-foreground"
+            >
+              {user.image ? (
+                <Image
+                  src={user.image}
+                  alt={user.name ?? "User"}
+                  width={24}
+                  height={24}
+                  className="rounded-full"
+                />
+              ) : (
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white">
+                  {(user.name ?? user.email ?? "?")[0].toUpperCase()}
+                </span>
+              )}
+              <span className="hidden sm:inline">{user.name ?? user.email}</span>
+            </Link>
+          ) : (
+            <Link
+              href="/api/auth/signin"
+              className="rounded px-3 py-1.5 text-sm text-foreground/60 transition-colors hover:bg-surface hover:text-foreground"
+            >
+              Sign in
+            </Link>
+          )}
         </div>
       </div>
     </header>

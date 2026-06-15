@@ -22,37 +22,33 @@ const TYPE_VARIANTS: Record<IModule["type"], BadgeVariant> = {
 };
 
 type LeanPath = { _id: Types.ObjectId; name: string; slug: string };
+type ModuleListing = Pick<IModule, "_id" | "name" | "slug" | "type" | "order">;
 type LeanCourse = {
   _id: Types.ObjectId;
   name: string;
   slug: string;
   description: string;
-  modules: IModule[];
+  modules: ModuleListing[];
 };
-
-async function getCourseWithModules(pathSlug: string, courseSlug: string) {
-  await connectDB();
-  const path = (await Path.findOne({ slug: pathSlug }).lean()) as unknown as LeanPath | null;
-  if (!path) return null;
-
-  const course = (await Course.findOne({ slug: courseSlug, path: path._id })
-    .populate<{ modules: IModule[] }>("modules")
-    .lean()) as unknown as LeanCourse | null;
-  if (!course) return null;
-
-  const ordered = [...course.modules].sort((a, b) => a.order - b.order);
-  return { path, course, modules: ordered };
-}
 
 export default async function CoursePage({
   params,
 }: PageProps<"/training/[pathSlug]/[courseSlug]">) {
   const { pathSlug, courseSlug } = await params;
-  const data = await getCourseWithModules(pathSlug, courseSlug);
-  if (!data) notFound();
 
-  const { path, course, modules } = data;
-  const completedIds = await getCompletedModuleIds(path._id.toString());
+  await connectDB();
+  const path = (await Path.findOne({ slug: pathSlug }).lean()) as unknown as LeanPath | null;
+  if (!path) notFound();
+
+  const [course, completedIds] = await Promise.all([
+    Course.findOne({ slug: courseSlug, path: path._id })
+      .populate<{ modules: ModuleListing[] }>("modules", "name slug type order _id")
+      .lean() as Promise<LeanCourse | null>,
+    getCompletedModuleIds(path._id.toString()),
+  ]);
+  if (!course) notFound();
+
+  const modules = [...course.modules].sort((a, b) => a.order - b.order);
 
   const firstIncomplete = modules.find(
     (m) => !completedIds.includes(m._id.toString())

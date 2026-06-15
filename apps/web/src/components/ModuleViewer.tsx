@@ -77,7 +77,7 @@ export default function ModuleViewer({
           {mod.type === "competency-check" && (
             <Badge variant="accent" className="mb-2">Quiz</Badge>
           )}
-          <h1 className="text-2xl font-semibold text-gray-900">{mod.name}</h1>
+          <h1 className="text-2xl font-semibold text-foreground">{mod.name}</h1>
         </div>
         {completed && (
           <Badge variant="success" className="shrink-0 rounded-full py-1">
@@ -93,10 +93,10 @@ export default function ModuleViewer({
           className={`rounded-lg border p-6 ${
             mod.type === "lab"
               ? "border-green-200 bg-green-50"
-              : "border-gray-200 bg-white"
+              : "border-surface bg-background"
           }`}
         >
-          <div className="prose prose-gray max-w-none">
+          <div className="prose max-w-none">
             <ReactMarkdown>{mod.content}</ReactMarkdown>
           </div>
         </div>
@@ -106,8 +106,8 @@ export default function ModuleViewer({
       {mod.type === "competency-check" && (
         <div className="space-y-6">
           {mod.questions.map((q, qi) => (
-            <div key={qi} className="rounded-lg border border-gray-200 bg-white p-5">
-              <p className="mb-3 font-medium text-gray-900">
+            <div key={qi} className="rounded-lg border border-surface bg-background p-5">
+              <p className="mb-3 font-medium text-foreground">
                 {qi + 1}. {q.prompt}
               </p>
               <div className="space-y-2">
@@ -125,8 +125,8 @@ export default function ModuleViewer({
                           : wrong
                           ? "border-red-300 bg-red-50 text-red-700"
                           : selected
-                          ? "border-blue-400 bg-blue-50 text-blue-800"
-                          : "border-gray-200 hover:bg-gray-50"
+                          ? "border-accent/40 bg-accent/10 text-accent"
+                          : "border-surface hover:bg-surface"
                       }`}
                     >
                       <input
@@ -180,17 +180,17 @@ export default function ModuleViewer({
       )}
 
       {/* Navigation */}
-      <div className="mt-8 flex items-center justify-between border-t border-gray-100 pt-6">
+      <div className="mt-8 flex items-center justify-between border-t border-surface pt-6">
         <div>
           {prevHref ? (
             <Link
               href={prevHref}
-              className="text-sm text-gray-500 hover:text-gray-800"
+              className="text-sm text-foreground/60 hover:text-foreground"
             >
               ← Previous
             </Link>
           ) : (
-            <Link href={courseHref} className="text-sm text-gray-500 hover:text-gray-800">
+            <Link href={courseHref} className="text-sm text-foreground/60 hover:text-foreground">
               ← Back to course
             </Link>
           )}
@@ -199,7 +199,7 @@ export default function ModuleViewer({
           {nextHref && (
             <Link
               href={nextHref}
-              className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
+              className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
               Next →
             </Link>

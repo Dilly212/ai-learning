@@ -18,7 +18,10 @@ export default function SignInButton() {
     setError(null);
     try {
       const msal = await getMsalInstance();
-      const result = await msal.loginPopup({ scopes: LOGIN_SCOPES });
+      const result = await msal.loginPopup({
+        scopes: LOGIN_SCOPES,
+        redirectUri: `${window.location.origin}/auth/redirect`,
+      });
 
       const res = await signIn("credentials", {
         idToken: result.idToken,

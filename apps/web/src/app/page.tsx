@@ -4,19 +4,21 @@ import { connectDB } from "@/lib/db";
 import { Progress } from "@/lib/models/Progress";
 import { Course } from "@/lib/models/Course";
 import { getUserId } from "@/lib/user";
+import { HiDocument, HiAcademicCap } from "@/lib/icons";
+import type { IconType } from "react-icons";
 
-const cards = [
+const cards: { href: string; title: string; description: string; Icon: IconType }[] = [
   {
     href: "/documentation",
     title: "Documentation",
     description: "Browse reference material, guides, and internal knowledge base articles.",
-    icon: "📄",
+    Icon: HiDocument,
   },
   {
     href: "/training",
     title: "Training",
     description: "Work through structured courses and modules to build new skills.",
-    icon: "🎓",
+    Icon: HiAcademicCap,
   },
 ];
 
@@ -58,23 +60,23 @@ export default async function HomePage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-gray-900">Welcome to Learn</h1>
-        <p className="mt-1 text-gray-500">
+        <h1 className="text-2xl font-semibold text-foreground">Welcome to Learn</h1>
+        <p className="mt-1 text-foreground/60">
           Your internal hub for education, documentation, and training.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {cards.map(({ href, title, description, icon }) => (
+        {cards.map(({ href, title, description, Icon }) => (
           <Link
             key={href}
             href={href}
-            className="flex gap-4 rounded-lg border border-gray-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+            className="flex gap-4 rounded-lg border border-surface bg-background p-5 shadow-sm transition-shadow hover:shadow-md"
           >
-            <span className="text-3xl">{icon}</span>
+            <Icon className="mt-0.5 h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
             <div>
-              <h2 className="font-medium text-gray-900">{title}</h2>
-              <p className="mt-1 text-sm text-gray-500">{description}</p>
+              <h2 className="font-medium text-foreground">{title}</h2>
+              <p className="mt-1 text-sm text-foreground/60">{description}</p>
             </div>
           </Link>
         ))}
@@ -82,7 +84,7 @@ export default async function HomePage() {
 
       {inProgress.length > 0 && (
         <div className="mt-8">
-          <h2 className="mb-3 text-base font-semibold text-gray-900">Continue learning</h2>
+          <h2 className="mb-3 text-base font-semibold text-foreground">Continue learning</h2>
           <div className="space-y-3">
             {inProgress.map((c) => {
               const pct = c.totalModules > 0
@@ -92,17 +94,17 @@ export default async function HomePage() {
                 <Link
                   key={c.id}
                   href={`/training/${c.path.slug}/${c.slug}`}
-                  className="flex flex-col gap-2 rounded-lg border border-gray-200 bg-white px-5 py-4 shadow-sm hover:shadow-md transition-shadow"
+                  className="flex flex-col gap-2 rounded-lg border border-surface bg-background px-5 py-4 shadow-sm transition-shadow hover:shadow-md"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-gray-900">{c.name}</span>
-                    <span className="text-sm text-gray-400">
+                    <span className="font-medium text-foreground">{c.name}</span>
+                    <span className="text-sm text-foreground/50">
                       {c.completedModules}/{c.totalModules} modules
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface">
                     <div
-                      className="h-full rounded-full bg-blue-500"
+                      className="h-full rounded-full bg-accent"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

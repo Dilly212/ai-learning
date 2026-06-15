@@ -39,7 +39,7 @@ export default async function Nav() {
             </Link>
           ) : (
             <Link
-              href="/api/auth/signin"
+              href="/auth/signin"
               className="rounded px-3 py-1.5 text-sm text-foreground/60 transition-colors hover:bg-surface hover:text-foreground"
             >
               Sign in

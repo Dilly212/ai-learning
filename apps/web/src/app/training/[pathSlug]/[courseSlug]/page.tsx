@@ -5,7 +5,7 @@ import { connectDB } from "@/lib/db";
 import { Course } from "@/lib/models/Course";
 import { Path } from "@/lib/models/Path";
 import { IModule } from "@/lib/models/Module";
-import { getCompletedModuleIds } from "@/lib/actions/progress";
+import { getCompletedModuleIds } from "@/lib/data/progress";
 import { Badge } from "@/components/ui";
 
 const TYPE_LABELS: Record<IModule["type"], string> = {

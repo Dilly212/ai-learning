@@ -5,7 +5,7 @@ import { Types } from "mongoose";
 import { connectDB } from "@/lib/db";
 import { Path } from "@/lib/models/Path";
 import { Course } from "@/lib/models/Course";
-import { getCompletedModuleIds } from "@/lib/actions/progress";
+import { getCompletedModuleIds } from "@/lib/data/progress";
 import { getUserId } from "@/lib/user";
 
 export async function generateMetadata({ params }: PageProps<"/training/[pathSlug]">) {

@@ -92,7 +92,7 @@ export default function ModuleViewer({
         <div
           className={`rounded-lg border p-6 ${
             mod.type === "lab"
-              ? "border-green-200 bg-green-50"
+              ? "border-green-300 bg-green-50 dark:border-green-800/40 dark:bg-green-900/20"
               : "border-surface bg-background"
           }`}
         >

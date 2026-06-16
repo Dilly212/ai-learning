@@ -12,7 +12,7 @@ const links = [
 export default function NavLinks() {
   const pathname = usePathname();
   return (
-    <nav className="flex gap-1">
+    <nav className="hidden gap-1 md:flex">
       {links.map(({ href, label }) => (
         <Link
           key={href}

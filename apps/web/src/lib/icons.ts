@@ -7,4 +7,6 @@ export {
   HiMoon,
   HiBeaker,
   HiClipboardDocumentList,
+  HiBars3,
+  HiXMark,
 } from "react-icons/hi2";

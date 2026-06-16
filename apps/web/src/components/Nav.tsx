@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { auth } from "@/auth";
 import NavLinks from "@/components/NavLinks";
+import MobileMenu from "@/components/MobileMenu";
 import ThemeToggle from "@/components/ThemeToggle";
 
 export default async function Nav() {
@@ -9,12 +10,13 @@ export default async function Nav() {
   const user = session?.user;
 
   return (
-    <header className="border-b border-surface bg-background">
+    <header className="relative border-b border-surface bg-background">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4">
         <Link href="/" className="text-sm font-semibold text-foreground">
           Learn
         </Link>
         <NavLinks />
+        <MobileMenu />
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
           {user ? (

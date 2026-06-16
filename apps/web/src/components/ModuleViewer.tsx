@@ -96,7 +96,7 @@ export default function ModuleViewer({
               : "border-surface bg-background"
           }`}
         >
-          <div className="prose max-w-none">
+          <div className="prose dark:prose-invert max-w-none prose-headings:text-foreground prose-p:text-foreground/90 prose-a:text-accent prose-code:font-mono prose-pre:bg-surface">
             <ReactMarkdown>{mod.content}</ReactMarkdown>
           </div>
         </div>

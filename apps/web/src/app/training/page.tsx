@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { connectDB } from "@/lib/db";
 import { Path } from "@/lib/models/Path";
+import EmptyState from "@/components/EmptyState";
+import { HiAcademicCap } from "@/lib/icons";
 
 export const metadata = { title: "Training | Learn" };
 
@@ -20,7 +22,11 @@ export default async function TrainingPage() {
       </div>
 
       {paths.length === 0 ? (
-        <p className="text-sm text-foreground/40">No paths available yet.</p>
+        <EmptyState
+          icon={<HiAcademicCap />}
+          heading="No paths yet"
+          body="Learning paths will appear here once they've been created."
+        />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {paths.map((path) => (

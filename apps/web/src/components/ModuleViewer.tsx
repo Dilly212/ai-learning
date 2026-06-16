@@ -185,12 +185,12 @@ export default function ModuleViewer({
           {prevHref ? (
             <Link
               href={prevHref}
-              className="text-sm text-foreground/60 hover:text-foreground"
+              className="text-sm text-foreground/60 transition-colors duration-150 hover:text-foreground motion-reduce:transition-none"
             >
               ← Previous
             </Link>
           ) : (
-            <Link href={courseHref} className="text-sm text-foreground/60 hover:text-foreground">
+            <Link href={courseHref} className="text-sm text-foreground/60 transition-colors duration-150 hover:text-foreground motion-reduce:transition-none">
               ← Back to course
             </Link>
           )}

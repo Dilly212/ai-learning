@@ -87,7 +87,7 @@ export default async function CoursePage({
             <Link
               key={mod._id.toString()}
               href={`/training/${pathSlug}/${courseSlug}/${mod.slug}`}
-              className="flex items-center gap-4 px-5 py-4 hover:bg-surface"
+              className="flex items-center gap-4 px-5 py-4 transition-colors duration-150 hover:bg-surface motion-reduce:transition-none"
             >
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-surface">
                 {done && <span className="h-3 w-3 rounded-full bg-accent" />}

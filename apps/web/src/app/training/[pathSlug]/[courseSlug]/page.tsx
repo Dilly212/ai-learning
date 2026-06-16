@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Breadcrumb from "@/components/Breadcrumb";
 import { Types } from "mongoose";
 import { connectDB } from "@/lib/db";
 import { Course } from "@/lib/models/Course";
@@ -57,13 +58,11 @@ export default async function CoursePage({
 
   return (
     <div>
-      <div className="mb-1 text-sm text-foreground/40">
-        <Link href="/training" className="hover:text-foreground/70">Training</Link>
-        {" / "}
-        <Link href={`/training/${pathSlug}`} className="hover:text-foreground/70">{path.name}</Link>
-        {" / "}
-        <span>{course.name}</span>
-      </div>
+      <Breadcrumb items={[
+        { label: "Training", href: "/training" },
+        { label: path.name, href: `/training/${pathSlug}` },
+        { label: course.name },
+      ]} />
 
       <div className="mb-6 mt-2 flex items-start justify-between gap-4">
         <div>

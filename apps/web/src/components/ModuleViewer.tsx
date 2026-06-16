@@ -21,6 +21,13 @@ interface ModuleData {
   questions: Question[];
 }
 
+interface SidebarModule {
+  _id: string;
+  slug: string;
+  name: string;
+  type: "content" | "lab" | "competency-check";
+}
+
 interface Props {
   mod: ModuleData;
   isCompleted: boolean;
@@ -28,6 +35,10 @@ interface Props {
   nextHref: string | null;
   prevHref: string | null;
   courseHref: string;
+  allModules?: SidebarModule[];
+  completedIds?: string[];
+  pathSlug?: string;
+  courseSlug?: string;
 }
 
 export default function ModuleViewer({
@@ -37,6 +48,10 @@ export default function ModuleViewer({
   nextHref,
   prevHref,
   courseHref,
+  allModules,
+  completedIds = [],
+  pathSlug,
+  courseSlug,
 }: Props) {
   const [completed, setCompleted] = useState(isCompleted);
   const [isPending, startTransition] = useTransition();
@@ -67,6 +82,51 @@ export default function ModuleViewer({
   }
 
   return (
+    <div className="lg:grid lg:grid-cols-[240px_1fr] lg:gap-8 lg:items-start">
+      {/* Sidebar — module list */}
+      {allModules && allModules.length > 0 && pathSlug && courseSlug && (
+        <aside className="hidden lg:block">
+          <nav className="sticky top-20 rounded-lg border border-surface bg-background p-3">
+            <p className="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-foreground/40">
+              Modules
+            </p>
+            <ul className="space-y-0.5">
+              {allModules.map((m) => {
+                const isCurrent = m._id === mod._id;
+                const isDone = completedIds.includes(m._id);
+                return (
+                  <li key={m._id}>
+                    <Link
+                      href={`/training/${pathSlug}/${courseSlug}/${m.slug}`}
+                      className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors duration-150 motion-reduce:transition-none ${
+                        isCurrent
+                          ? "bg-accent/15 font-medium text-accent"
+                          : "text-foreground/70 hover:bg-surface"
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                          isCurrent
+                            ? "bg-accent"
+                            : isDone
+                            ? "bg-green-500"
+                            : "border border-foreground/20 bg-surface"
+                        }`}
+                      />
+                      <span className="flex-1 truncate">{m.name}</span>
+                      {isDone && !isCurrent && (
+                        <HiCheckCircle className="h-3.5 w-3.5 shrink-0 text-green-500" aria-hidden="true" />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </aside>
+      )}
+
+      {/* Main content */}
     <div>
       {/* Header */}
       <div className="mb-6 flex items-start justify-between gap-4">
@@ -206,6 +266,7 @@ export default function ModuleViewer({
           )}
         </div>
       </div>
+    </div>
     </div>
   );
 }

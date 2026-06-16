@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
+import Breadcrumb from "@/components/Breadcrumb";
 import { Types } from "mongoose";
 import { connectDB } from "@/lib/db";
 import { Path } from "@/lib/models/Path";
@@ -60,11 +61,10 @@ export default async function PathPage({ params }: PageProps<"/training/[pathSlu
 
   return (
     <div>
-      <div className="mb-1 text-sm text-foreground/40">
-        <Link href="/training" className="hover:text-foreground/70">Training</Link>
-        {" / "}
-        <span>{path.name}</span>
-      </div>
+      <Breadcrumb items={[
+        { label: "Training", href: "/training" },
+        { label: path.name },
+      ]} />
 
       <div className="mb-6 mt-2">
         <h1 className="text-2xl font-semibold text-foreground">{path.name}</h1>

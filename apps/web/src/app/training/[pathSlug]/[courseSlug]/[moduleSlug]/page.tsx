@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Types } from "mongoose";
 import { connectDB } from "@/lib/db";
@@ -8,10 +7,17 @@ import { Module, IModule } from "@/lib/models/Module";
 import { getCompletedModuleIds } from "@/lib/data/progress";
 import { markModuleComplete } from "@/lib/actions/progress";
 import ModuleViewer from "@/components/ModuleViewer";
+import Breadcrumb from "@/components/Breadcrumb";
 
 type LeanPath = { _id: Types.ObjectId; name: string; slug: string };
 type LeanCourse = { _id: Types.ObjectId; name: string; slug: string };
-type NavModule = { _id: Types.ObjectId; slug: string; order: number };
+type NavModule = {
+  _id: Types.ObjectId;
+  slug: string;
+  order: number;
+  name: string;
+  type: IModule["type"];
+};
 
 export default async function ModulePage({
   params,
@@ -22,10 +28,9 @@ export default async function ModulePage({
   const path = (await Path.findOne({ slug: pathSlug }).lean()) as unknown as LeanPath | null;
   if (!path) notFound();
 
-  // Fetch course with minimal nav info for siblings + current module content in parallel
   const [courseWithNav, mod, completedIds] = await Promise.all([
     Course.findOne({ slug: courseSlug, path: path._id })
-      .populate<{ modules: NavModule[] }>("modules", "slug order _id")
+      .populate<{ modules: NavModule[] }>("modules", "slug order _id name type")
       .lean() as Promise<(LeanCourse & { modules: NavModule[] }) | null>,
     Module.findOne({ slug: moduleSlug }).lean() as Promise<IModule | null>,
     getCompletedModuleIds(path._id.toString()),
@@ -51,16 +56,15 @@ export default async function ModulePage({
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <div className="mb-4 text-sm text-foreground/40">
-        <Link href="/training" className="hover:text-foreground/70">Training</Link>
-        {" / "}
-        <Link href={`/training/${pathSlug}`} className="hover:text-foreground/70">{path.name}</Link>
-        {" / "}
-        <Link href={`/training/${pathSlug}/${courseSlug}`} className="hover:text-foreground/70">{courseWithNav.name}</Link>
-        {" / "}
-        <span>{mod.name}</span>
-      </div>
+    <div>
+      <Breadcrumb
+        items={[
+          { label: "Training", href: "/training" },
+          { label: path.name, href: `/training/${pathSlug}` },
+          { label: courseWithNav.name, href: `/training/${pathSlug}/${courseSlug}` },
+          { label: mod.name },
+        ]}
+      />
 
       <ModuleViewer
         mod={{
@@ -75,6 +79,15 @@ export default async function ModulePage({
         nextHref={next ? `/training/${pathSlug}/${courseSlug}/${next.slug}` : null}
         prevHref={prev ? `/training/${pathSlug}/${courseSlug}/${prev.slug}` : null}
         courseHref={`/training/${pathSlug}/${courseSlug}`}
+        allModules={sorted.map((m) => ({
+          _id: m._id.toString(),
+          slug: m.slug,
+          name: m.name,
+          type: m.type,
+        }))}
+        completedIds={completedIds}
+        pathSlug={pathSlug}
+        courseSlug={courseSlug}
       />
     </div>
   );
